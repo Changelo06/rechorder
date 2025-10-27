@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rechorder — a note-app for musicians</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Museu+Moderno:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Landing page specific styles */
+    body {
+      background: #3a3a3a;
+      padding: 0;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .landing-container {
+      max-width: 100%;
+      width: 100%;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: center;
+      position: relative;
+    }
+
+    .landing-header {
+      position: absolute;
+      top: var(--space-8);        /* Increased from var(--space-4) */
+      left: var(--space-12);       /* Increased from var(--space-8) */
+      z-index: 10;
+    }
+
+    .landing-logo {
+      height: 400px;               /* Reduced from 500px */
+      width: auto;
+      margin-bottom: 0;
+      display: block;
+    }
+
+    .landing-tagline {
+      color: #9a9a9a;
+      font-size: 0.9rem;          /* Reduced from 1rem */
+      margin-top: -60px;          /* Adjusted from -80px */
+      margin-left: var(--space-6);
+      padding-left: 8px;
+      font-weight: var(--font-normal);
+      letter-spacing: 0.02em;
+      font-family: 'Montserrat', var(--font-sans);
+    }
+
+    .guitar-section {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      padding-left: 0;
+      margin-left: -15%;
+      position: relative;
+    }
+
+    .guitar-image {
+      max-width: 140%;
+      height: auto;
+      max-height: 95vh;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.5));
+      transform: translateY(5%);
+    }
+
+    .content-section {
+      padding: var(--space-16) var(--space-10);
+      padding-left: var(--space-16);
+      padding-right: var(--space-16);
+      margin-left: 10%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .quote-text {
+      color: #ffffff;
+      font-size: 1.5rem;
+      line-height: 1.7;
+      margin-bottom: var(--space-8);
+      text-align: left;
+      max-width: 600px;
+      font-family: 'Montserrat', var(--font-sans);
+      font-weight: 400;
+    }
+
+    .quote-attribution {
+      color: #ffffff;
+      font-size: 1.125rem;
+      font-style: italic;
+      margin-bottom: var(--space-12);
+      text-align: left;
+      width: 100%;
+      max-width: 600px;
+      font-family: 'Montserrat', var(--font-sans);
+      font-weight: 300;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #b0b4b8;
+      color: #3a3a3a;
+      border: none;
+      padding: var(--space-5) var(--space-12);
+      border-radius: var(--radius-full);
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: 'Museu Moderno', var(--font-sans);
+    }
+
+    .cta-button:hover {
+      background: #c5c9cd;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .landing-footer {
+      position: absolute;
+      bottom: var(--space-6);
+      right: var(--space-10);
+      color: #6a6a6a;
+      font-size: var(--text-sm);
+      font-family: 'Montserrat', var(--font-sans);
+      font-weight: 300;
+    }
+
+    @media (max-width: 968px) {
+      .landing-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: var(--space-8);
+        padding: var(--space-16) var(--space-6);
+        height: auto;
+      }
+
+      .landing-header {
+        position: relative;
+        top: 0;
+        left: 0;
+        text-align: center;
+        margin-bottom: var(--space-8);
+      }
+
+      .landing-logo {
+        height: 100px;
+      }
+
+      .guitar-section {
+        order: 2;
+        height: auto;
+        padding-left: 0;
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .guitar-image {
+        max-width: 100%;
+        max-height: 60vh;
+      }
+
+      .content-section {
+        order: 1;
+        align-items: center;
+        text-align: center;
+        height: auto;
+        padding: var(--space-8) var(--space-4);
+      }
+
+      .quote-text {
+        text-align: center;
+        font-size: 1.125rem;
+      }
+
+      .quote-attribution {
+        text-align: center;
+        font-size: 1rem;
+      }
+
+      .cta-button {
+        font-size: 1.25rem;
+        padding: var(--space-4) var(--space-10);
+      }
+
+      .landing-footer {
+        position: static;
+        text-align: center;
+        margin-top: var(--space-8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-header">
+    <img src="Rechorder logo.png" alt="rechorder" class="landing-logo" />
+  </div>
+
+  <div class="landing-container">
+    <div class="guitar-section">
+      <img src="Guitar.png" alt="Acoustic Guitar" class="guitar-image" />
+    </div>
+
+    <div class="content-section">
+      <p class="quote-text">
+        Art should never pay a price for expression. Write what you must, 
+        chord what you believe. You are already a work of art, even when 
+        the world does not see it. So we show and we express, for others 
+        and most of all for ourselves.
+      </p>
+      <p class="quote-attribution">For them, yes—but first, for us.</p>
+      <a href="index.html" class="cta-button">Write &amp; Chord</a>
+    </div>
+  </div>
+
+  <div class="landing-footer">
+    Developed by Chan
+  </div>
+</body>
+</html>

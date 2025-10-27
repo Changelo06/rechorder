@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rechorder — Lyrics + Chords</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dashboard - Gray top bar with home icon left, logo center, credit right -->
+  <div class="dashboard" id="dashboard">
+    <div class="dashboard-left">
+      <button id="btn-home" class="dashboard-btn icon-btn" title="Go to Home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </button>
+    </div>
+    <div class="dashboard-center">
+      <img src="Rechorder logo.png" alt="Rechorder" class="dashboard-logo" />
+    </div>
+    <div class="dashboard-right">
+      <div class="text-size-control">
+        <button id="btn-decrease-size" class="dashboard-btn icon-btn" title="Decrease text size">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <span id="text-size-label" class="text-size-label">A</span>
+        <button id="btn-increase-size" class="dashboard-btn icon-btn" title="Increase text size">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+      <span class="dashboard-credit">Developed by Chan</span>
+    </div>
+  </div>
+
+  <!-- Floating PRINT button -->
+  <button id="btn-print" class="floating-print-btn" title="Print with chords">PRINT</button>
+
+  <main class="container">
+    <section class="unified-editor">
+      <!-- Song Title -->
+      <input type="text" id="song-title" class="song-title" placeholder="Song Title" />
+      
+      <!-- Writing Section (textarea) -->
+      <textarea id="lyrics" class="lyrics-textarea" placeholder="Type your lyrics here..." rows="15"></textarea>
+      
+      <!-- View Section (rendered with chords - expanded view) -->
+      <div id="lyrics-display" class="lyrics-display hidden">
+        <h2 id="display-title" class="display-title"></h2>
+        <div id="lyrics-content" class="lyrics-content"></div>
+      </div>
+    </section>
+
+    <!-- Floating controls at bottom center -->
+    <div class="floating-controls">
+      <button id="btn-lyrics" class="floating-btn active" title="Edit lyrics">Lyrics</button>
+      <button id="btn-chord" class="floating-btn" title="Add chords to words">Chords</button>
+    </div>
+
+    <!-- chord selector popup -->
+    <div id="chord-selector" class="chord-selector hidden" aria-hidden="true"></div>
+
+    <!-- chord diagram tooltip -->
+    <div id="chord-tooltip" class="chord-tooltip hidden" aria-hidden="true"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
